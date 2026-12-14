@@ -43,7 +43,7 @@ export const ContactForm = () => {
           asunto: formData.get('asunto') as string,
           mensaje: formData.get('mensaje') as string,
         });
-        trackGenerateLead();
+        trackGenerateLead({ form_name: 'contacto' });
         setSubmitted(true);
       } catch {
         setServerError(true);

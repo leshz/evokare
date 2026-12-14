@@ -1,3 +1,4 @@
+import type { CitaPayload } from '@/services/citas/types';
 import type { Product } from '@/services/productos/types';
 import type { CartItem } from '@/store/cart-store';
 
@@ -123,10 +124,7 @@ export function clearOrderSnapshot() {
   }
 }
 
-export function trackPurchase(
-  transactionId: string,
-  snapshot: OrderSnapshot
-) {
+export function trackPurchase(transactionId: string, snapshot: OrderSnapshot) {
   gtag('event', 'purchase', {
     transaction_id: transactionId,
     currency: CURRENCY,
@@ -141,8 +139,52 @@ export function trackPurchase(
   });
 }
 
-export function trackGenerateLead() {
-  gtag('event', 'generate_lead');
+type LeadFormName = 'cita' | 'contacto';
+
+export function trackGenerateLead(
+  params: { form_name: LeadFormName } & Record<
+    string,
+    string | number | boolean
+  >
+) {
+  gtag('event', 'generate_lead', params);
+}
+
+// Appointment funnel. Never pass field values (PII), only field names.
+export type CitaField = keyof CitaPayload;
+
+const CITA_FORM = 'cita';
+
+export function trackCitaFormStart() {
+  gtag('event', 'cita_form_start', { form_name: CITA_FORM });
+}
+
+export function trackCitaFieldComplete(field: CitaField) {
+  gtag('event', 'cita_field_complete', {
+    form_name: CITA_FORM,
+    field_name: field,
+  });
+}
+
+export function trackCitaSubmit(isValid: boolean) {
+  gtag('event', 'cita_form_submit', {
+    form_name: CITA_FORM,
+    is_valid: isValid,
+  });
+}
+
+export function trackCitaInvalid(fields: CitaField[]) {
+  gtag('event', 'cita_form_invalid', {
+    form_name: CITA_FORM,
+    error_fields: fields.join(','),
+  });
+}
+
+export function trackCitaError() {
+  gtag('event', 'cita_form_error', {
+    form_name: CITA_FORM,
+    error_type: 'server',
+  });
 }
 
 export function trackEvent(name: string, params?: Record<string, unknown>) {
