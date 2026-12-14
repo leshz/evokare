@@ -64,7 +64,9 @@ export function TestimonialSection({ data }: TestimonialSectionProps) {
     return null;
   }
 
-  const { titulo, testimonio = [] } = data;
+  const { titulo } = data;
+  // The CMS appends new testimonials at the end; show the newest first.
+  const testimonio = [...(data.testimonio ?? [])].reverse();
 
   if (!titulo || testimonio.length === 0) {
     console.warn('TestimonialSection: Missing required data');
