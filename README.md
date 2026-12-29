@@ -9,7 +9,6 @@ Sitio web de **Elisa Horta**, psicóloga clínica en Bogotá, Colombia. Atiende 
 - Información sobre Elisa, su experiencia y sus enfoques terapéuticos
 - Solicitud de citas en línea
 - Blog sobre salud mental y bienestar emocional
-- Catálogo de productos
 - Formulario de contacto
 
 ## Cómo está organizado
